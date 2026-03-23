@@ -1,0 +1,9 @@
+sudo: required
+services:
+  - docker
+
+before_install:
+  - docker build  -t misoli/docker-react  -f Dockerfile.dev .
+
+script:
+  - docker run -e CI=true misoli/docker-react npm test
